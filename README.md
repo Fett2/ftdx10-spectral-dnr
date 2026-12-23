@@ -63,7 +63,8 @@ To check yours, press **[FUNC]**, then touch **[EXTENSION SETTING]** > **[SOFT V
 | Loading Yaesu's MAIN V01-15 again from the normal menu | Works |
 | CW transmit | **Not tested** |
 | FM and data modes | **Not tested** |
-| The "INSERT FIRMWARE SD CARD" recovery screen after a failed MAIN update | **Not tested** |
+| Reloading Yaesu's DSP file from the [hidden recovery screen](#hidden-firmware-recovery-screen), on a radio that was working | Works |
+| Recovering a radio that won't start, by any method | **Not tested** |
 
 ## How to use it
 
@@ -148,10 +149,47 @@ The update screen accepts an older version. SOFT VERSION should then show the or
 | **(No such file)** for the file you copied | Check its name, and that it is directly inside the `FTDX10` folder |
 | **UPDATE ERROR** | Touch the button on the screen. Turn the radio off, disconnect 13.8 V for a minute, then try once more |
 | Odd audio with SPECTRAL | Set DNR TYPE to YAESU or turn DNR off, then go back to Yaesu's DSP file |
-| **INSERT FIRMWARE SD CARD** | MAIN may not be starting. Insert a card with only Yaesu's `FTDX10_MAIN_V0115.SFL` and follow the screen. This has not been tried in practice |
-| The radio won't start normally | With the radio off and a card holding only Yaesu's file for the part you were updating, hold **[NOTCH] + [CONT/APF] + [ZIN/SPOT]** while turning it on, until the update screen appears. The test radio opened this screen while it was working normally, but it has not been tried on a radio that won't start |
+| **INSERT FIRMWARE SD CARD** and the radio goes no further | See [which recovery screen to use](#which-recovery-screen-to-use) |
+| The radio won't start normally, or starts with no audio and the menus don't open | Use the [hidden recovery screen](#hidden-firmware-recovery-screen) |
 
 If it fails twice, stop and contact Yaesu service rather than trying other files.
+
+## Hidden firmware recovery screen
+
+The FTDX10 has a firmware update screen that Yaesu's update manual doesn't mention. You open it by holding three buttons while turning the radio on, so you don't need to get into the menus. It can load all five firmware files: MAIN, DISPLAY, DSP, SDR and AF.
+
+It is most useful if the DSP firmware isn't starting. The radio normally waits for the DSP before it finishes starting up, and this screen skips that wait.
+
+> [!IMPORTANT]
+> On the test radio, this screen opened and reloaded Yaesu's DSP file successfully, but **the radio was working normally at the time**. It has not been tried on a radio that won't start. It may also need working MAIN firmware to notice the buttons, so don't count on it after a failed MAIN update.
+
+### How to open it
+
+1. On a computer, remove every `.SFL` file from the card's `FTDX10` folder. Copy in **only** Yaesu's original file for the part you need to recover:
+   - DSP: `FTDX10_IFDSP_V0120.SFL`
+   - MAIN: `FTDX10_MAIN_V0115.SFL`
+2. Turn the radio off and insert the card.
+3. Hold **[NOTCH]**, **[CONT/APF]** and **[ZIN/SPOT]** together. While holding all three, turn the radio on.
+4. Keep holding until the **YAESU FTDX10 FIRMWARE UPDATE** screen appears.
+5. Check the list. Your file should say **Ready**, for example **DSP : V01-20 Ready**, and the other four should say **(No such file)**. If not, turn the radio off and check the card.
+6. Touch **[UPDATE]**. **It starts at once.** Unlike the normal menu, there is no [OK] step.
+7. Don't turn off the power, remove the card or touch the controls until the radio restarts by itself. The DSP file takes about a minute or less. MAIN may take longer.
+8. Check SOFT VERSION and receive audio.
+
+If you see **INSERT "LATEST VERSION" FIRMWARE SD CARD**, you have the right screen but the radio hasn't found a card. Turn the radio off, insert the card and start again.
+
+If the screen doesn't open, turn the radio off and try again, making sure all three buttons are held **before** you press the power button.
+
+### Which recovery screen to use
+
+There is a second, different screen that says **INSERT FIRMWARE SD CARD**. It appears by itself, about 5 seconds after power-on, when the radio can't finish starting. **It only updates MAIN**, but it can also appear when the DSP is the part that isn't starting.
+
+| Which file were you updating? | What to do |
+|---|---|
+| **DSP** | Ignore the INSERT FIRMWARE SD CARD screen, because it can't load a DSP file. Turn the radio off and use the three-button screen with Yaesu's `FTDX10_IFDSP_V0120.SFL` |
+| **MAIN** | Turn the radio off, insert a card with only Yaesu's `FTDX10_MAIN_V0115.SFL`, turn it on and follow the INSERT FIRMWARE SD CARD screen. If that screen doesn't appear, try the three-button screen |
+
+If the update fails twice, stop and contact Yaesu service.
 
 ## Credits and legal
 
