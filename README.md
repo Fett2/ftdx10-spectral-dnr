@@ -5,7 +5,7 @@ Modified firmware for the **Yaesu FTDX10** that adds a second, selectable noise 
 Choose **YAESU** and DNR works as it always has. Choose **SPECTRAL** and, in SSB, the DNR level control runs a spectral noise reduction filter instead.
 
 > [!WARNING]
-> This is unofficial firmware. It is not made, approved or supported by Yaesu. It has been tested on **one radio**, starting from **one Yaesu firmware release** (see [Tested starting firmware](#tested-starting-firmware)). A failed update could leave the radio not working. You use it at your own risk.
+> This is unofficial firmware. It is not made, approved or supported by Yaesu. It has been tested on **one radio**, starting from **one Yaesu firmware release** (see [Tested starting firmware](#tested-starting-firmware)). A failed update could leave the radio not working. Use it at your own risk.
 
 | DNR TYPE set to SPECTRAL | DNR TYPE set to YAESU |
 |---|---|
