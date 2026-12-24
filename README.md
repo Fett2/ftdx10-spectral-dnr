@@ -74,7 +74,7 @@ To check yours, press **[FUNC]**, then touch **[EXTENSION SETTING]** > **[SOFT V
 
 Tips:
 
-- Start around the middle and work up. Levels 13 to 14 are close to the strength preferred on an earlier test build.
+- Start around the middle and work up. Levels 10 - 13 are about the sweet spot to my ear for best reduction of noise without too much sacrifice of voice.
 - You may hear a very short mute when the spectral filter switches on, and a brief burst of hiss while it learns the noise on the band.
 - For Yaesu's normal behaviour, set DNR TYPE to **YAESU**. To take both filters out, turn DNR off.
 - **MENU SAVE does not include DNR TYPE.** After a MENU LOAD or a reset, check it and set it again if needed.
