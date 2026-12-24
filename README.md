@@ -240,6 +240,10 @@ There is a second, different screen that says **INSERT FIRMWARE SD CARD**. It ap
 
 If the update fails twice, stop and contact Yaesu service.
 
+## Source code for the spectral filter
+
+The filter's own source code is in [`spectral-filter-source`](spectral-filter-source). It is licensed under the GNU General Public License, version 3 or later. It contains no Yaesu code. The licence in that folder covers the filter source only, not the firmware files on the Releases page.
+
 ## Credits and legal
 
 - The spectral filter is a port of the SpectralNR engine from **AetherSDR**, which is derived from **WDSP** by **Warren Pratt, NR0V**. Those sources are licensed under the GNU General Public License (AetherSDR: version 3 or later; WDSP: version 2 or later). A desktop version using the same engine is in [ssb-noise-filter](https://github.com/Fett2/ssb-noise-filter).
