@@ -76,7 +76,7 @@ Tips:
 
 - Start around the middle and work up. Levels 10 - 13 are about the sweet spot to my ear for best reduction of noise without too much sacrifice of voice.
 - You may hear a very short mute when the spectral filter switches on, and a brief burst of hiss while it learns the noise on the band.
-- For Yaesu's normal behaviour, set DNR TYPE to **YAESU**. To take both filters out, turn DNR off.
+- For Yaesu's normal behavior, set DNR TYPE to **YAESU**. To take both filters out, turn DNR off.
 - **MENU SAVE does not include DNR TYPE.** After a MENU LOAD or a reset, check it and set it again if needed.
 
 ## How to update your firmware
@@ -89,9 +89,9 @@ You load two files,  MAIN first, then DSP. The new menu item only has an effect 
 
 - Confirm that SOFT VERSION matches [the table above](#tested-starting-firmware).
 - Download Yaesu's `FTDX10_Firmware_update_202402.zip` from the FTDX10 page on [Yaesu's website](https://www.yaesu.com) and keep it. It is your way back.
-- Use an SD card formatted in the FTDX10, which has a folder named `FTDX10` on it.
-- Back up your radio to the card with **[FUNC]** > **[EXTENSION SETTING]** > **[SD CARD]** > **MENU SAVE**, then **MEM LIST SAVE**. Copy the card to your computer.
-- Use a steady 13.8 V supply, unplug the USB/CAT cable, and turn DNR off.
+- Just like doing a normal firmware update use an SD card you've already formatted in the FTDX10, which should create a folder named `FTDX10` on it.
+- As an extra precaution, back up your radio to the card with **[FUNC]** > **[EXTENSION SETTING]** > **[SD CARD]** > **MENU SAVE**, then **MEM LIST SAVE**. Copy the card to your computer.
+- Just like any firmware update, if the radio turns off during the firmware update you risk bricking your radio.Use a steady 13.8 V supply or battery, unplug the USB/CAT cable, and turn DNR off.
 
 > [!NOTE]
 > Yaesu's update manual says to do an **ALL RESET** after every firmware update, which erases your memories and menu settings. The test radio was used without that step. Make the backups either way.
