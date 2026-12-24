@@ -81,8 +81,9 @@ Tips:
 
 ## How to update your firmware
 
-You load two files, **I only tested updating them one at a time, and I would be extra cautious and do them one at a time. Doing both at the same time may work, but it was untested do so at your own risk!** 
-MAIN first, then DSP. The new menu item only has an effect once both are loaded.
+**I only tested updating them one at a time, and I would be extra cautious and do them one at a time. Doing both at the same time may work, but it was untested do so at your own risk!** 
+
+You load two files,  MAIN first, then DSP. The new menu item only has an effect once both are loaded.
 
 ### 1. Get ready
 
