@@ -1,6 +1,6 @@
 # FTDX10 Spectral DNR
 
-Modified firmware for the **Yaesu FTDX10** that adds a second, selectable noise reduction filter to the radio for SSB only. You load two files from an SD card, and a new **DNR TYPE** item appears in the RX DSP menu.
+Modified firmware for the **Yaesu FTDX10** that adds a second, selectable noise reduction filter to the radio for SSB only. You load the files from an SD card, and a new **DNR TYPE** item appears in the RX DSP menu. Version 2 also adds a **DNR LEVEL** button to the FUNC screen, so the function knob can adjust the DNR level from the main screen.
 
 Choose **YAESU** and DNR works as it always has. Choose **SPECTRAL** and in SSB the DNR level control runs a spectral noise reduction filter instead.
 
@@ -10,6 +10,10 @@ Choose **YAESU** and DNR works as it always has. Choose **SPECTRAL** and in SSB 
 | DNR TYPE set to SPECTRAL | DNR TYPE set to YAESU |
 |---|---|
 | ![RX DSP menu with DNR TYPE set to SPECTRAL](images/rx-dsp-dnr-type-spectral.jpg) | ![RX DSP menu with DNR TYPE set to YAESU](images/rx-dsp-dnr-type-yaesu.jpg) |
+
+**New in version 2: DNR LEVEL on the FUNC screen**
+
+![FUNC screen with the DNR LEVEL button to the right of DECODE](images/func-screen-dnr-level.jpg)
 
 ## About the project
 
@@ -25,9 +29,9 @@ Yaesu's own DNR is still there, and you can switch between the two whenever you 
 
 | Part | Yaesu version | This release | Change |
 |---|---|---|---|
-| MAIN | V01-15 | **V01-53** | Adds the DNR TYPE menu item, saves the choice and passes it to the DSP |
+| MAIN | V01-15 | **V01-54** | Adds the DNR TYPE menu item, saves the choice and passes it to the DSP. New in version 2: DNR LEVEL as a choice for the function knob |
 | DSP | V01-20 | **V01-52** | Adds the spectral filter and the switch between the two filters |
-| DISPLAY | V01-06 | V01-06 | Not changed |
+| DISPLAY (optional) | V01-06 | V01-06, **modified** | New in version 2: draws the DNR LEVEL button on the FUNC screen |
 | SDR | V01-00 | V01-00 | Not changed |
 | AF | V01-00 | V01-00 | Not changed |
 
@@ -37,6 +41,16 @@ Yaesu's own DNR is still there, and you can switch between the two whenever you 
 - **Transmit is not intended to change.** The filter works on receive audio.
 
 The higher version numbers only identify these files. They are not newer Yaesu releases.
+
+> [!NOTE]
+> The modified DISPLAY file still reports itself as **V01-06**, the same as Yaesu's, and has the same file name. SOFT VERSION can't tell you which one is loaded. Only the [SHA-256](#2-download-and-check-the-files) tells the two files apart.
+
+### Versions of this project
+
+| Version | MAIN | DSP | DISPLAY |
+|---|---|---|---|
+| 2 | V01-54 | V01-52 | Modified V01-06 (optional) |
+| 1 | V01-53 | V01-52 | Yaesu's V01-06 |
 
 ## Tested starting firmware
 
@@ -58,9 +72,14 @@ To check yours, press **[FUNC]**, then touch **[EXTENSION SETTING]** > **[SOFT V
 |---|---|
 | SSB, CW and AM receive with both settings | Works as described |
 | DNR TYPE after turning the radio off and on | Kept |
+| DNR LEVEL on the function knob, 1 to 15, in SSB | Works, and the button shows the same level |
+| DNR LEVEL still selected after turning the radio off and on | Kept |
+| Main screen, scope and touch keys with the modified DISPLAY | Same as before |
 | SSB transmit, 5 W into a dummy load | Normal |
 | On-air SSB contact | One, on an earlier build of the DSP file, with no audio problems reported |
 | Loading Yaesu's MAIN V01-15 again from the normal menu | Works |
+| Loading Yaesu's DISPLAY file again after the modified one | **Not tested** |
+| Recovering from a failed DISPLAY update | **Not tested** |
 | CW transmit | **Not tested** |
 | FM and data modes | **Not tested** |
 | Reloading Yaesu's DSP file from the [hidden recovery screen](#hidden-firmware-recovery-screen), on a radio that was working | Works |
@@ -72,6 +91,13 @@ To check yours, press **[FUNC]**, then touch **[EXTENSION SETTING]** > **[SOFT V
 2. Select **DNR TYPE**, the fifth item, and turn the knob to choose **YAESU** or **SPECTRAL**.
 3. Go back to the main screen, choose an SSB mode, turn **DNR** on and set the level from 1 to 15.
 
+To adjust the level with the function knob (version 2):
+
+1. Press **[FUNC]** and touch **DNR LEVEL**, to the right of DECODE. The box at the top right changes to DNR LEVEL. If you didn't load the modified DISPLAY file, the button is invisible, but touching the empty spot to the right of DECODE does the same thing.
+2. On the main screen, turn the function knob to set the level from 1 to 15.
+
+DNR LEVEL stays selected when you turn the radio off. It works with both YAESU and SPECTRAL. **It doesn't turn DNR on or off.** The button shows the level even while DNR is off, and changing the level then makes no difference to the sound.
+
 Tips:
 
 - Start around the middle and work up. Levels 10 - 13 are about the sweet spot to my ear for best reduction of noise without too much sacrifice of voice.
@@ -81,13 +107,15 @@ Tips:
 
 ## How to update your firmware
 
-**I only tested updating them one at a time, and I would be extra cautious and do them one at a time. Doing both at the same time may work, but it was untested do so at your own risk!** 
+**I only tested updating them one at a time, and I would be extra cautious and do them one at a time. Doing them at the same time may work, but it was untested do so at your own risk!** 
 
-You load two files,  MAIN first, then DSP. The new menu item only has an effect once both are loaded.
+Load MAIN first, then DSP, then DISPLAY if you want it. DNR TYPE only has an effect once both MAIN and DSP are loaded.
+
+**Coming from version 1?** The DSP file hasn't changed, so skip step 4.
 
 ### 1. Get ready
 
-- Confirm that SOFT VERSION matches [the table above](#tested-starting-firmware).
+- Confirm that SOFT VERSION matches [the table above](#tested-starting-firmware). If you already have version 1, it should show MAIN V01-53 and DSP V01-52 instead.
 - Download Yaesu's `FTDX10_Firmware_update_202402.zip` from the FTDX10 page on [Yaesu's website](https://www.yaesu.com) and keep it. It is your way back.
 - Just like doing a normal firmware update use an SD card you've already formatted in the FTDX10, which should create a folder named `FTDX10` on it.
 - As an extra precaution, back up your radio to the card with **[FUNC]** > **[EXTENSION SETTING]** > **[SD CARD]** > **MENU SAVE**, then **MEM LIST SAVE**. Copy the card to your computer.
@@ -98,48 +126,63 @@ You load two files,  MAIN first, then DSP. The new menu item only has an effect 
 
 ### 2. Download and check the files
 
-From this repository's **Releases** page, download the two `.SFL` files from Version 1. Don't rename them, because the radio finds updates by file name.
+From this repository's **Releases** page, download the `.SFL` files from **Version 2**. Don't rename them, because the radio finds updates by file name.
 
 | File | SHA-256 |
 |---|---|
-| `FTDX10_MAIN_V0153.SFL` | `b45f532d0a6ea282d3b298653d506b936c98eedc6faa25291c34903fb5a31ee6` |
+| `FTDX10_MAIN_V0154.SFL` | `1de00a675af9fbf00f7b563825af3a519f7b4bdb35438d1b19807f267556b1c2` |
 | `FTDX10_IFDSP_V0152.SFL` | `278f89d9af28a0ee97d175987a44bddac8246054a9fefa3ee4d346035ce142ef` |
+| `FTDX10_DISPLAY_V0106.SFL` (modified, optional) | `85b1a5e8fc5afebca7122eb976370b55fe466a567f00b771230ce4349e5597ec` |
 
 To check them in Windows PowerShell:
 
 ```powershell
-Get-FileHash .\FTDX10_MAIN_V0153.SFL, .\FTDX10_IFDSP_V0152.SFL
+Get-FileHash .\FTDX10_MAIN_V0154.SFL, .\FTDX10_IFDSP_V0152.SFL, .\FTDX10_DISPLAY_V0106.SFL
 ```
 
 Capital or small letters don't matter. If a value differs in any other way, don't use the file. Download it again.
 
+Keep the modified DISPLAY file and Yaesu's own in separate folders, because their names are identical.
+
 ### 3. Load MAIN
 
-1. Remove any `.SFL` files from the card's `FTDX10` folder. Copy in **only** `FTDX10_MAIN_V0153.SFL`, directly inside `FTDX10` and not in one of its subfolders.
+1. Remove any `.SFL` files from the card's `FTDX10` folder. Copy in **only** `FTDX10_MAIN_V0154.SFL`, directly inside `FTDX10` and not in one of its subfolders.
 2. With the radio off, insert the card. Turn the radio on.
 3. Press **[FUNC]**, then touch **[EXTENSION SETTING]** > **[SD CARD]**, and **[DONE]** beside **FIRMWARE UPDATE**.
-4. Check that MAIN says **V01-53 Ready** and the other lines say **(No such file)**. If not, touch **[CANCEL]** and stop.
+4. Check that MAIN says **V01-54 Ready** and the other lines say **(No such file)**. If not, touch **[CANCEL]** and stop.
 5. With only MAIN ticked, touch **[UPDATE]**, then **[OK]**.
 6. **Don't turn off the power, remove the card or touch the controls.** The radio restarts by itself when it finishes.
-7. Check that SOFT VERSION shows **MAIN V01-53** and that the radio works normally.
+7. Check that SOFT VERSION shows **MAIN V01-54** and that the radio works normally.
 
 ### 4. Load DSP
 
 Turn the radio off and repeat step 3 with **only** `FTDX10_IFDSP_V0152.SFL` on the card. This time the DSP line should say **V01-52 Ready**.
 
-### 5. Check the result
+### 5. Load DISPLAY (optional)
 
-- SOFT VERSION shows **MAIN V01-53, DISPLAY V01-06, DSP V01-52, SDR V01-00, AF V01-00**.
+> [!WARNING]
+> **This is the riskiest file to load, and you can skip it.** Without it, everything works except that the DNR LEVEL button is invisible. DISPLAY draws the screen and also loads all the other firmware, so if its update fails there may be no screen left to recover from. There is no tested way back from that without opening the radio. An interrupted update of Yaesu's own DISPLAY file carries the same risk.
+
+Check the other files are working first. Then turn the radio off and repeat step 3 with **only** the modified `FTDX10_DISPLAY_V0106.SFL` on the card. The DISPLAY line should say **V01-06 Ready**.
+
+### 6. Check the result
+
+- SOFT VERSION shows **MAIN V01-54, DISPLAY V01-06, DSP V01-52, SDR V01-00, AF V01-00**.
 - **DNR TYPE** is in the RX DSP menu and changes between YAESU and SPECTRAL.
+- With DNR LEVEL selected on the FUNC screen, the function knob changes the level from 1 to 15.
+- If you loaded DISPLAY, the FUNC screen shows **DNR LEVEL** with the current level under it, and the other screens look as before.
 - Receive audio is normal with DNR off.
 - Before going on the air, transmit at low power into a dummy load and check that power, ALC and the return to receive are normal.
 
 ## Going back to Yaesu's firmware
 
-Use the same steps with Yaesu's own files from `FTDX10_Firmware_update_202402.zip`, one at a time:
+First choose another function, such as **PEAK**, on the FUNC screen. If you forget, the function knob does nothing on the older MAIN until you choose a function.
+
+Then use the same steps with Yaesu's own files from `FTDX10_Firmware_update_202402.zip`, one at a time:
 
 - `FTDX10_IFDSP_V0120.SFL` for the DSP
 - `FTDX10_MAIN_V0115.SFL` for MAIN
+- `FTDX10_DISPLAY_V0106.SFL` for DISPLAY, only if you loaded the modified one. Yaesu's file has the SHA-256 `6692d93e285705bc4d4c32c6f0ab75104b0fa0cc91cde3f818696160f8c68222`. Loading it carries the same risk as any DISPLAY update
 
 The update screen accepts an older version. SOFT VERSION should then show the original five versions.
 
@@ -151,8 +194,9 @@ The update screen accepts an older version. SOFT VERSION should then show the or
 | **(No such file)** for the file you copied | Check its name, and that it is directly inside the `FTDX10` folder |
 | **UPDATE ERROR** | Touch the button on the screen. Turn the radio off, disconnect 13.8 V for a minute, then try once more |
 | Odd audio with SPECTRAL | Set DNR TYPE to YAESU or turn DNR off, then go back to Yaesu's DSP file |
+| Blank or garbled screen after a DISPLAY update | Stop and contact Yaesu service. Neither recovery screen can be relied on, because DISPLAY is what draws them |
 | **INSERT FIRMWARE SD CARD** and the radio goes no further | See [which recovery screen to use](#which-recovery-screen-to-use) |
-| The radio won't start normally, or starts with no audio and the menus don't open | Use the [hidden recovery screen](#hidden-firmware-recovery-screen) |
+| The radio won't start normally, or starts with no audio and the menus don't open, after a MAIN or DSP update | Use the [hidden recovery screen](#hidden-firmware-recovery-screen) |
 
 If it fails twice, stop and contact Yaesu service rather than trying other files.
 
@@ -164,6 +208,8 @@ It is most useful if the DSP firmware isn't starting. The radio normally waits f
 
 > [!IMPORTANT]
 > On the test radio, this screen opened and reloaded Yaesu's DSP file successfully, but **the radio was working normally at the time**. It has not been tried on a radio that won't start. It may also need working MAIN firmware to notice the buttons, so don't count on it after a failed MAIN update.
+>
+> **It is not a way back from a failed DISPLAY update.** DISPLAY draws this screen and does the loading, so if DISPLAY isn't working, this screen probably won't be either.
 
 ### How to open it
 
@@ -189,6 +235,7 @@ There is a second, different screen that says **INSERT FIRMWARE SD CARD**. It ap
 | Which file were you updating? | What to do |
 |---|---|
 | **DSP** | Ignore the INSERT FIRMWARE SD CARD screen, because it can't load a DSP file. Turn the radio off and use the three-button screen with Yaesu's `FTDX10_IFDSP_V0120.SFL` |
+| **DISPLAY** | Neither screen can be relied on, because DISPLAY runs both of them. Contact Yaesu service |
 | **MAIN** | Turn the radio off, insert a card with only Yaesu's `FTDX10_MAIN_V0115.SFL`, turn it on and follow the INSERT FIRMWARE SD CARD screen. If that screen doesn't appear, try the three-button screen |
 
 If the update fails twice, stop and contact Yaesu service.
