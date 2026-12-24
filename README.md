@@ -17,7 +17,7 @@ This project began with a question: could the kind of spectral noise reduction u
 
 The filter splits received audio into narrow frequency bands many times a second. It keeps a running estimate of the noise in each band, works out how likely each band is to contain speech, and turns down the bands that are mostly noise. The aim is to lower the hiss behind and between voices while leaving the speech in place.
 
-SDR users may know this family of filter as "NR2". The menu calls it **SPECTRAL** because that describes how it works.
+Thetis and AetherSDR users may know this family of filter as "NR2". The menu calls it **SPECTRAL** because that describes how it works.
 
 Yaesu's own DNR is still there, and you can switch between the two whenever you like.
 
