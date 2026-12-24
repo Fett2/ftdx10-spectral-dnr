@@ -1,6 +1,6 @@
 # FTDX10 Spectral DNR
 
-Modified firmware for the **Yaesu FTDX10** that adds a second, selectable noise reduction filter to the radio itself. No external box, no PC and no hardware changes: you load two files from an SD card, and a new **DNR TYPE** item appears in the RX DSP menu.
+Modified firmware for the **Yaesu FTDX10** that adds a second, selectable noise reduction filter to the radio itself for SSB only. You load two files from an SD card, and a new **DNR TYPE** item appears in the RX DSP menu.
 
 Choose **YAESU** and DNR works as it always has. Choose **SPECTRAL** and, in SSB, the DNR level control runs a spectral noise reduction filter instead.
 
