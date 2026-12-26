@@ -135,10 +135,10 @@ The [**browser patcher**](https://fett2.github.io/ftdx10-spectral-dnr/) makes th
 1. Unzip Yaesu's `FTDX10_Firmware_update_202402.zip` on your computer.
 2. Open the [patcher](https://fett2.github.io/ftdx10-spectral-dnr/) and choose version 2 or version 1.
 3. Add Yaesu's `FTDX10_MAIN_V0115.SFL` and `FTDX10_IFDSP_V0120.SFL`. For the visible DNR LEVEL button in version 2, also add `FTDX10_DISPLAY_V0106.SFL`. Read [the DISPLAY warning](#5-load-display-optional) first.
-4. Press **Patch and check**. The patcher accepts only those exact Yaesu files, and offers a download only if every finished file is identical to the released one.
+4. Press **Patch and check**. The patcher accepts only those exact Yaesu files, and offers a download only if every finished file has the expected SHA-256.
 5. Press **Download ZIP** and unzip it. Each file is in its own folder. Don't rename them, because the radio finds updates by file name.
 
-The patcher has been tested in Chromium and Firefox, but not in Safari. The finished files are also still on this repository's **Releases** page.
+The patcher has been tested in Chromium and Firefox, but not in Safari. The [Releases](https://github.com/Fett2/ftdx10-spectral-dnr/releases) page has the notes and SHA-256 values for each version, but no firmware files.
 
 The version 2 files have these SHA-256 values:
 
@@ -256,13 +256,13 @@ If the update fails twice, stop and contact Yaesu service.
 
 ## Source code for the spectral filter
 
-The filter's own source code is in [`spectral-filter-source`](spectral-filter-source). It is licensed under the GNU General Public License, version 3 or later. It contains no Yaesu code. The licence in that folder covers the filter source only, not the firmware files on the Releases page.
+The filter's own source code is in [`spectral-filter-source`](spectral-filter-source). It is licensed under the GNU General Public License, version 3 or later. It contains no Yaesu code. The licence in that folder covers the filter source only, not Yaesu's firmware or the finished firmware files.
 
 The browser patcher is in [`docs`](docs), under the same licence. Its patch data holds this project's changes, including the compiled filter and parts of Texas Instruments' runtime library. It doesn't contain a Yaesu firmware file.
 
 ## Credits and legal
 
 - The spectral filter is a port of the SpectralNR engine from **AetherSDR**, which is derived from **WDSP** by **Warren Pratt, NR0V**. Those sources are licensed under the GNU General Public License (AetherSDR: version 3 or later; WDSP: version 2 or later). A desktop version using the same engine is in [ssb-noise-filter](https://github.com/Fett2/ssb-noise-filter).
-- The original FTDX10 firmware is copyright **Yaesu Musen Co., Ltd.** The release files contain that firmware with the changes described here. Yaesu's terms prohibit modifying or redistributing it.
+- The original FTDX10 firmware is copyright **Yaesu Musen Co., Ltd.** This repository doesn't offer firmware files for download. The files you make with the patcher contain Yaesu's firmware with the changes described here. Yaesu's terms prohibit modifying or redistributing it.
 - Yaesu and FTDX10 are names belonging to their owner. This project is not affiliated with Yaesu.
 - There is no warranty of any kind.
