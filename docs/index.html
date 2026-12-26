@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Everything is local: no fetch, no upload, no CDN, no stored data. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>FTDX10 Spectral DNR - browser patcher</title>
+<link rel="stylesheet" href="app.css?v=2.4">
+</head>
+<body>
+<main>
+<h1>FTDX10 Spectral DNR &mdash; browser patcher</h1>
+
+<p>This page rebuilds the modified <abbr title="FTDX10 firmware file format">.SFL</abbr>
+files of the <a href="https://github.com/Fett2/ftdx10-spectral-dnr">FTDX10
+Spectral DNR</a> project (a second, selectable SSB noise-reduction filter)
+<strong>in your own browser</strong>, from your copy of Yaesu&rsquo;s
+<span class="mono">FTDX10_Firmware_update_202402.zip</span>. Every rebuilt
+file is checked against its release SHA-256 here, before any download is
+offered.</p>
+
+<div class="warning" role="note">
+  <strong>This is unofficial firmware.</strong> It is not made, approved or
+  supported by Yaesu. It has been tested on <strong>one radio</strong>,
+  starting from <strong>one Yaesu firmware release</strong>:
+  <span class="mono">FTDX10_Firmware_update_202402.zip</span> (February 29,
+  2024). A failed update could leave the radio not working. Use it at your
+  own risk. There is no warranty of any kind.
+</div>
+
+<p>Your files are <strong>never uploaded anywhere</strong>: this page cannot
+send data (its own Content-Security-Policy blocks it) and has no server to
+send it to.</p>
+
+<h2>1. Choose the version</h2>
+
+<fieldset>
+  <legend>Firmware version</legend>
+  <p><label><input type="radio" name="version" value="2" checked>
+    <strong>Version 2</strong> &mdash; MAIN V01-54 + DSP V01-52, adds DNR
+    TYPE and the DNR LEVEL function-knob control.</label></p>
+  <p><label><input type="radio" name="version" value="1">
+    <strong>Version 1</strong> &mdash; MAIN V01-53 + DSP V01-52, adds DNR
+    TYPE only (no DNR LEVEL button; the level is set by holding the DNR
+    button, as before).</label></p>
+</fieldset>
+<p id="v1note" hidden>Already running version 1? The DSP file is the same,
+so you only need to load the MAIN file from the version 2 ZIP.</p>
+
+<h2>2. Add Yaesu&rsquo;s files</h2>
+
+<p>Unzip <span class="mono">FTDX10_Firmware_update_202402.zip</span> from
+the FTDX10 page on Yaesu&rsquo;s website (their files are not included
+here), then drop or select the files below, together or one at a time.
+The page recognises them by SHA-256, never by file name.</p>
+
+<p>
+  <input type="file" id="fileInput" multiple accept=".sfl,.SFL" class="filereset">
+  <label for="fileInput" class="buttonlike">Select .SFL files</label>
+</p>
+<div id="dropzone" class="dropzone" tabindex="0" role="button"
+     aria-label="Drop Yaesu .SFL files here, or use the Select button above">
+  Drop .SFL files here
+</div>
+
+<ul id="fileList" aria-live="polite"></ul>
+<ul id="refuseList" aria-live="polite"></ul>
+
+<div id="displayWarning" class="warning" role="note" hidden>
+  <strong>The DISPLAY file is the riskiest file to load, and you can skip
+  it.</strong> Without it, everything works except that the DNR LEVEL button
+  is invisible &mdash; touching the empty spot to the right of DECODE does
+  the same thing. DISPLAY draws the screen and also loads all the other
+  firmware, so if its update fails there may be no screen left to recover
+  from. <strong>There is no tested way back from that without opening the
+  radio.</strong> An interrupted update of Yaesu&rsquo;s own DISPLAY file
+  carries the same risk.
+</div>
+
+<h2>3. Patch and check</h2>
+<p>
+  <button type="button" id="patchBtn" class="primary" disabled>Patch and
+  check</button>
+</p>
+
+<div id="status" class="status" role="status" aria-live="polite"></div>
+
+<div id="resultSection" hidden>
+  <h2>Result</h2>
+  <table id="resultTable">
+    <thead>
+      <tr><th scope="col">File</th><th scope="col">SHA-256</th>
+          <th scope="col">Check</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <p><button type="button" id="downloadBtn" class="primary" disabled
+    >Download ZIP</button></p>
+  <p><span id="zipStatus" class="status" role="status"
+    aria-live="polite"></span></p>
+</div>
+
+<h2>Before you load anything</h2>
+<ol>
+  <li>Check <strong>SOFT VERSION</strong> ([FUNC] &gt; [EXTENSION SETTING]
+      &gt; [SOFT VERSION]) shows MAIN V01-15, DISPLAY V01-06, DSP V01-20,
+      SDR V01-00, AF V01-00 &mdash; or this project&rsquo;s version 1
+      (MAIN V01-53, DSP V01-52) if you are upgrading to version 2. If any
+      differ, stop: these files are only tested against the release above.</li>
+  <li>Keep Yaesu&rsquo;s original <span class="mono">FTDX10_Firmware_update_202402.zip</span>
+      &mdash; it is your way back.</li>
+  <li>Follow the full update steps in the
+      <a href="https://github.com/Fett2/ftdx10-spectral-dnr">repository
+      README</a>, including the SD-card preparation and the
+      MENU SAVE backup.</li>
+  <li>Load <strong>one file at a time</strong>: MAIN first, then DSP, then
+      DISPLAY if the ZIP contains it. The ZIP keeps each file in its own
+      folder because the modified DISPLAY file has the same name as
+      Yaesu&rsquo;s. Don&rsquo;t rename anything &mdash; the radio finds
+      updates by exact file name.</li>
+</ol>
+
+<h2>How this works</h2>
+<p>The patch data is a list of copy/insert instructions over the decoded
+payload of each file. Every copy reads from <em>your own file</em>; what
+is <em>stored</em> in the patch data is this project&rsquo;s changes: the
+compiled filter code (which includes parts of TI&rsquo;s runtime library,
+rts6740.lib), the dispatcher, and the menu and picture edits. What the
+patcher guarantees about those stored bytes: no stored run has 8 or more
+consecutive bytes in common with the matching Yaesu file, except a run of
+one repeated byte value, and the DNR LEVEL picture is carried entirely by
+copies from your file.</p>
+
+<h2>Credits and licence</h2>
+<ul>
+  <li>The spectral filter is a port of the SpectralNR engine from
+      <strong>AetherSDR</strong> (Copyright (C) 2024-2026 AetherSDR
+      Contributors), which is derived from <strong>WDSP</strong>
+      (Copyright (C) 2015, 2025 <strong>Warren Pratt, NR0V</strong>).
+      Those sources are licensed under the GNU General Public License
+      (AetherSDR: version 3 or later; WDSP: version 2 or later).</li>
+  <li>The filter sources, this page and the patch data are licensed under the <strong>GNU General Public License, version 3
+      or later</strong> &mdash; the full text is in
+      <a href="LICENSE.txt"><span class="mono">LICENSE.txt</span></a> and
+      inside the ZIP. Source:
+      <a href="https://github.com/Fett2/ftdx10-spectral-dnr/tree/main/spectral-filter-source">spectral-filter-source</a>.</li>
+</ul>
+<p>The licence covers our work only, not Yaesu&rsquo;s firmware. The
+original FTDX10 firmware is copyright <strong>Yaesu Musen Co.,
+Ltd.</strong>; Yaesu&rsquo;s terms prohibit modifying or redistributing
+it. This page contains no Yaesu firmware file &mdash; it patches files you
+own, on your machine. Yaesu and FTDX10 are names belonging to their owner;
+this project is not affiliated with Yaesu. There is no warranty of any
+kind.</p>
+
+<p class="dim">Page and patch data version <span id="dataVersion"></span>.
+Works offline once loaded; no account, no cookies, no analytics, no
+storage.</p>
+</main>
+
+<noscript><p class="warning"><strong>JavaScript is required.</strong>
+This page only runs in your browser; with JavaScript disabled it cannot
+patch anything, and nothing you could do here would work.</p></noscript>
+
+<script src="sfl.js?v=2.4"></script>
+<script src="zip.js?v=2.4"></script>
+<script src="patches.js?v=2.4"></script>
+<script src="texts.js?v=2.4"></script>
+<script src="choice.js?v=2.4"></script>
+<script src="app.js?v=2.4"></script>
+</body>
+</html>

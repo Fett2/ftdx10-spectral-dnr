@@ -6,6 +6,8 @@ Choose **YAESU** and DNR works as it always has. Choose **SPECTRAL** and in SSB 
 
 See https://www.youtube.com/watch?v=QBL0zus-zoU to see the filter being used.
 
+**[Open the browser patcher](https://fett2.github.io/ftdx10-spectral-dnr/)** to make the files from your own copy of Yaesu's firmware. Read [how to update your firmware](#how-to-update-your-firmware) first.
+
 > [!WARNING]
 > This is unofficial firmware. It is not made, approved or supported by Yaesu. It has been tested on **one radio**, starting from **one Yaesu firmware release** (see [Tested starting firmware](#tested-starting-firmware)). A failed update could leave the radio not working. Use it at your own risk.
 
@@ -45,7 +47,7 @@ Yaesu's own DNR is still there, and you can switch between the two whenever you 
 The higher version numbers only identify these files. They are not newer Yaesu releases.
 
 > [!NOTE]
-> The modified DISPLAY file still reports itself as **V01-06**, the same as Yaesu's, and has the same file name. SOFT VERSION can't tell you which one is loaded. Only the [SHA-256](#2-download-and-check-the-files) tells the two files apart.
+> The modified DISPLAY file still reports itself as **V01-06**, the same as Yaesu's, and has the same file name. SOFT VERSION can't tell you which one is loaded. Only the [SHA-256](#2-make-and-check-the-files) tells the two files apart.
 
 ### Versions of this project
 
@@ -126,9 +128,19 @@ Load MAIN first, then DSP, then DISPLAY if you want it. DNR TYPE only has an eff
 > [!NOTE]
 > Yaesu's update manual says to do an **ALL RESET** after every firmware update, which erases your memories and menu settings. The test radio was used without that step. Make the backups either way.
 
-### 2. Download and check the files
+### 2. Make and check the files
 
-From this repository's **Releases** page, download the `.SFL` files from **Version 2**. Don't rename them, because the radio finds updates by file name.
+The [**browser patcher**](https://fett2.github.io/ftdx10-spectral-dnr/) makes the modified files from your own copy of Yaesu's firmware. It runs entirely in your browser, and your files are never uploaded.
+
+1. Unzip Yaesu's `FTDX10_Firmware_update_202402.zip` on your computer.
+2. Open the [patcher](https://fett2.github.io/ftdx10-spectral-dnr/) and choose version 2 or version 1.
+3. Add Yaesu's `FTDX10_MAIN_V0115.SFL` and `FTDX10_IFDSP_V0120.SFL`. For the visible DNR LEVEL button in version 2, also add `FTDX10_DISPLAY_V0106.SFL`. Read [the DISPLAY warning](#5-load-display-optional) first.
+4. Press **Patch and check**. The patcher accepts only those exact Yaesu files, and offers a download only if every finished file is identical to the released one.
+5. Press **Download ZIP** and unzip it. Each file is in its own folder. Don't rename them, because the radio finds updates by file name.
+
+The patcher has been tested in Chromium and Firefox, but not in Safari. The finished files are also still on this repository's **Releases** page.
+
+The version 2 files have these SHA-256 values:
 
 | File | SHA-256 |
 |---|---|
@@ -136,13 +148,13 @@ From this repository's **Releases** page, download the `.SFL` files from **Versi
 | `FTDX10_IFDSP_V0152.SFL` | `278f89d9af28a0ee97d175987a44bddac8246054a9fefa3ee4d346035ce142ef` |
 | `FTDX10_DISPLAY_V0106.SFL` (modified, optional) | `85b1a5e8fc5afebca7122eb976370b55fe466a567f00b771230ce4349e5597ec` |
 
-To check them in Windows PowerShell:
+The patcher has already checked them. To check them again in Windows PowerShell, from the unzipped folder:
 
 ```powershell
-Get-FileHash .\FTDX10_MAIN_V0154.SFL, .\FTDX10_IFDSP_V0152.SFL, .\FTDX10_DISPLAY_V0106.SFL
+Get-ChildItem -Recurse -Filter *.SFL | Get-FileHash
 ```
 
-Capital or small letters don't matter. If a value differs in any other way, don't use the file. Download it again.
+Capital or small letters don't matter. If a value differs in any other way, don't use the file. Make it again.
 
 Keep the modified DISPLAY file and Yaesu's own in separate folders, because their names are identical.
 
@@ -192,7 +204,7 @@ The update screen accepts an older version. SOFT VERSION should then show the or
 
 | What you see | What to do |
 |---|---|
-| **(Broken file)** | Don't update. Download the file again and check its SHA-256 |
+| **(Broken file)** | Don't update. Make the file again and check its SHA-256 |
 | **(No such file)** for the file you copied | Check its name, and that it is directly inside the `FTDX10` folder |
 | **UPDATE ERROR** | Touch the button on the screen. Turn the radio off, disconnect 13.8 V for a minute, then try once more |
 | Odd audio with SPECTRAL | Set DNR TYPE to YAESU or turn DNR off, then go back to Yaesu's DSP file |
@@ -245,6 +257,8 @@ If the update fails twice, stop and contact Yaesu service.
 ## Source code for the spectral filter
 
 The filter's own source code is in [`spectral-filter-source`](spectral-filter-source). It is licensed under the GNU General Public License, version 3 or later. It contains no Yaesu code. The licence in that folder covers the filter source only, not the firmware files on the Releases page.
+
+The browser patcher is in [`docs`](docs), under the same licence. Its patch data holds this project's changes, including the compiled filter and parts of Texas Instruments' runtime library. It doesn't contain a Yaesu firmware file.
 
 ## Credits and legal
 
