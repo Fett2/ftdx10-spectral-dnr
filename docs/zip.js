@@ -71,6 +71,15 @@
   var DOS_TIME = 0x0000;
   var DOS_DATE = 0x0021;
 
+  /* External file attributes for every central-directory entry: the
+     DOS Archive bit. The radio's firmware update screen skips files
+     in the card's FTDX10 folder that do not have it (it shows
+     "(No such file)"), and extraction programs copy this attribute to
+     the extracted file. The "version made by" above is 20, so its
+     host byte is 0 (FAT) and the low byte holds DOS attributes:
+     0x20 = Archive. */
+  var DOS_EXT_ATTRS = 0x00000020;
+
   function makeZip(entries) {
     var chunks = [];
     var central = [];
@@ -104,7 +113,7 @@
         u16(DOS_TIME), u16(DOS_DATE),
         u32(e.crc), u32(e.size), u32(e.size),
         u16(e.name.length), u16(0), u16(0),
-        u16(0), u16(0), u32(0), u32(e.offset)));
+        u16(0), u16(0), u32(DOS_EXT_ATTRS), u32(e.offset)));
       push(ch);
       push(e.name);
       offset += ch.length + e.name.length;

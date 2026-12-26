@@ -140,8 +140,8 @@ The [**browser patcher**](https://fett2.github.io/ftdx10-spectral-dnr/) makes th
 4. Press **Patch and check**. The patcher accepts only those exact Yaesu files, and offers a download only if every finished file has the expected SHA-256.
 5. Press **Download ZIP** and unzip it. Each file is in its own folder. Don't rename them, because the radio finds updates by file name.
 
-> [!IMPORTANT]
-> **The radio may show (No such file) for files from the patcher's ZIP.** The files are correct, but the ZIP doesn't yet set the Archive attribute the radio looks for. After you copy a file to the card, open Command Prompt in Windows and run this, with your card's drive letter instead of `X`:
+> [!NOTE]
+> **Downloaded a ZIP up to December 26, 2026?** Those files are correct, but the radio may show **(No such file)** for them, because the ZIP didn't set the Archive attribute the radio looks for. You don't need to make them again. Copy the file to the card, then open Command Prompt in Windows and run this, with your card's drive letter instead of `X`:
 >
 > ```
 > attrib +A "X:\FTDX10\*.SFL"

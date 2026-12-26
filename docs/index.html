@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>FTDX10 Spectral DNR - browser patcher</title>
-<link rel="stylesheet" href="app.css?v=2.4">
+<link rel="stylesheet" href="app.css?v=2.5">
 </head>
 <body>
 <main>
@@ -120,6 +120,16 @@ The page recognises them by SHA-256, never by file name.</p>
       folder because the modified DISPLAY file has the same name as
       Yaesu&rsquo;s. Don&rsquo;t rename anything &mdash; the radio finds
       updates by exact file name.</li>
+  <li>If the radio shows <strong>(No such file)</strong> for a file you
+      copied, check its name and that it is directly inside the card&rsquo;s
+      <span class="mono">FTDX10</span> folder. If both are right, the file
+      may be missing the Archive attribute, which the radio needs. ZIPs
+      downloaded from this page up to December 26, 2026 may not have set it. In Windows,
+      open Command Prompt and run
+      <span class="mono">attrib +A "X:\FTDX10\*.SFL"</span>, with your
+      card&rsquo;s drive letter instead of <span class="mono">X</span>.
+      The files themselves are fine, and you don&rsquo;t need to make
+      them again.</li>
 </ol>
 
 <h2>How this works</h2>
@@ -164,11 +174,11 @@ storage.</p>
 This page only runs in your browser; with JavaScript disabled it cannot
 patch anything, and nothing you could do here would work.</p></noscript>
 
-<script src="sfl.js?v=2.4"></script>
-<script src="zip.js?v=2.4"></script>
-<script src="patches.js?v=2.4"></script>
-<script src="texts.js?v=2.4"></script>
-<script src="choice.js?v=2.4"></script>
-<script src="app.js?v=2.4"></script>
+<script src="sfl.js?v=2.5"></script>
+<script src="zip.js?v=2.5"></script>
+<script src="patches.js?v=2.5"></script>
+<script src="texts.js?v=2.5"></script>
+<script src="choice.js?v=2.5"></script>
+<script src="app.js?v=2.5"></script>
 </body>
 </html>
