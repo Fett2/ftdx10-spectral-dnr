@@ -256,7 +256,7 @@ If the update fails twice, stop and contact Yaesu service.
 
 ## Source code for the spectral filter
 
-The filter's own source code is in [`spectral-filter-source`](spectral-filter-source). It is licensed under the GNU General Public License, version 3 or later. It contains no Yaesu code. The licence in that folder covers the filter source only, not Yaesu's firmware or the finished firmware files.
+The filter's own source code is in [`spectral-filter-source`](spectral-filter-source). It is licensed under the GNU General Public License, version 3 or later. It contains no Yaesu code. The folder also has the build script and [instructions](spectral-filter-source/BUILD.md) for rebuilding the modified DSP file from Yaesu's original with TI's compiler. The licence in that folder covers the filter source only, not Yaesu's firmware or the finished firmware files.
 
 The browser patcher is in [`docs`](docs), under the same licence. Its patch data holds this project's changes, including the compiled filter and parts of Texas Instruments' runtime library. It doesn't contain a Yaesu firmware file.
 

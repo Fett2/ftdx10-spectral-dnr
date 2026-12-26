@@ -2,13 +2,16 @@
 
 This is the source code of the **SPECTRAL** noise reduction filter in DSP **V01-52**, the DSP file in versions 1 and 2 of this project (`FTDX10_IFDSP_V0152.SFL`).
 
-It is only the filter. **There is no Yaesu code here**, and you can't build a complete firmware file from this folder.
+**There is no Yaesu code here.** The files do hold a few memory addresses in Yaesu's DSP firmware, because the filter has to be connected to it. To build the finished DSP file you also need Yaesu's own `FTDX10_IFDSP_V0120.SFL` and TI's compiler. If you only want the file, use the [browser patcher](https://fett2.github.io/ftdx10-spectral-dnr/).
 
 | File | What it is |
 |---|---|
 | `nr2_dsp.c`, `nr2_dsp.h` | The noise reduction filter |
 | `nr2_gamma_2db.h` | The gain tables it uses |
 | `nr2_gate.c` | Applies the filter to each block of audio: strength for DNR levels 1 to 15, mixing with the original signal, and the clip guard |
+| `nr2_disp.asm` | The small routine that switches between this filter and Yaesu's DNR |
+| `nr2_anchor.c`, `dsp_link.cmd` | Link files that place the filter in memory |
+| `build_image.py`, `BUILD.md` | The build script, and what each step does |
 | `LICENSE` | GNU General Public License, version 3 |
 
 The names use "NR2" because that is what SDR software calls this family of filter.
@@ -40,12 +43,21 @@ For the radio, the files were compiled with TI's C6000 compiler, version 7.3.4:
 cl6x -mv6740 --mem_model:data=far --mem_model:const=far --fp_mode=strict -O3
 ```
 
+To rebuild the whole DSP file, run this in this folder. [BUILD.md](BUILD.md) explains each step:
+
+```
+python3 build_image.py --input FTDX10_IFDSP_V0120.SFL --toolchain <folder with cl6x> --work <scratch folder> --out rebuilt.SFL
+```
+
+The script accepts only that exact Yaesu file, and succeeds only if the result is identical to the released V01-52. TI's compiler doesn't always give the same output, so it may need more than one attempt.
+
 ## What is not included
 
-- The small routine that switches between this filter and Yaesu's DNR, and the link files that place the filter in memory. They depend on the layout of Yaesu's firmware.
-- The changes to the MAIN and DISPLAY firmware. They are not part of the filter.
+- Yaesu's firmware.
+- TI's compiler and its runtime library (`rts6740.lib`), which are under TI's own licence, not the GPL.
+- The changes to the MAIN and DISPLAY firmware. They are not part of the filter. The browser patcher's data in [`docs`](../docs) carries them.
 
-The code is the same as in the released build. Only comments were changed for publication: licence notices were completed, and working notes and references to Yaesu's firmware were removed.
+The code is the same as in the released build. Only comments were changed for publication: licence notices were completed, and working notes and descriptions of Yaesu's firmware were removed.
 
 ## Credits and licence
 
