@@ -111,7 +111,9 @@ Tips:
 
 ## How to update your firmware
 
-**I only tested updating them one at a time, and I would be extra cautious and do them one at a time. Doing them at the same time may work, but it was untested do so at your own risk!** 
+**I only tested updating the version 1 and version 2 files one at a time, and I would be extra cautious and do them one at a time.**
+
+Updating MAIN, DISPLAY and DSP together in one go has worked on one FTDX10. That test used a later test build of MAIN and DISPLAY, not the version 2 files. Doing it with the version 2 files is untested, so do that at your own risk.
 
 Load MAIN first, then DSP, then DISPLAY if you want it. DNR TYPE only has an effect once both MAIN and DSP are loaded.
 
