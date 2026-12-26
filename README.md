@@ -138,6 +138,13 @@ The [**browser patcher**](https://fett2.github.io/ftdx10-spectral-dnr/) makes th
 4. Press **Patch and check**. The patcher accepts only those exact Yaesu files, and offers a download only if every finished file has the expected SHA-256.
 5. Press **Download ZIP** and unzip it. Each file is in its own folder. Don't rename them, because the radio finds updates by file name.
 
+> [!IMPORTANT]
+> **The radio may show (No such file) for files from the patcher's ZIP.** The files are correct, but the ZIP doesn't yet set the Archive attribute the radio looks for. After you copy a file to the card, open Command Prompt in Windows and run this, with your card's drive letter instead of `X`:
+>
+> ```
+> attrib +A "X:\FTDX10\*.SFL"
+> ```
+
 The patcher has been tested in Chromium and Firefox, but not in Safari. The [Releases](https://github.com/Fett2/ftdx10-spectral-dnr/releases) page has the notes and SHA-256 values for each version, but no firmware files.
 
 The version 2 files have these SHA-256 values:
@@ -205,7 +212,7 @@ The update screen accepts an older version. SOFT VERSION should then show the or
 | What you see | What to do |
 |---|---|
 | **(Broken file)** | Don't update. Make the file again and check its SHA-256 |
-| **(No such file)** for the file you copied | Check its name, and that it is directly inside the `FTDX10` folder |
+| **(No such file)** for the file you copied | Check its name, and that it is directly inside the `FTDX10` folder. If both are right, [set its Archive attribute](#2-make-and-check-the-files) |
 | **UPDATE ERROR** | Touch the button on the screen. Turn the radio off, disconnect 13.8 V for a minute, then try once more |
 | Odd audio with SPECTRAL | Set DNR TYPE to YAESU or turn DNR off, then go back to Yaesu's DSP file |
 | Blank or garbled screen after a DISPLAY update | Stop and contact Yaesu service. Neither recovery screen can be relied on, because DISPLAY is what draws them |
