@@ -1,6 +1,10 @@
 /* app.css - FTDX10 Spectral DNR browser patcher.
  * GPL-3.0-or-later; see LICENSE.txt. */
 
+/* version-dependent blocks use the hidden attribute; make sure no author
+ * rule can display them anyway (app.js toggles data-versions blocks) */
+[hidden] { display: none !important; }
+
 :root {
   color-scheme: light dark;
   --bg: #ffffff;

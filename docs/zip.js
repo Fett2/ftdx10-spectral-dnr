@@ -16,6 +16,8 @@
  * Only what the patcher needs: method 0 (stored), no encryption, names in
  * ASCII, and a fixed 1980-01-01 00:00:00 timestamp so the ZIP bytes are
  * the same for the same inputs (a fixed date is all the radio needs).
+ * Every central-directory entry carries the FAT Archive attribute (0x20):
+ * the radio's update-file search skips files without it (see makeZip).
  * entries: [{name: "1_MAIN/file.SFL", data: Uint8Array}] in ZIP order.
  */
 (function (root, factory) {
@@ -71,15 +73,6 @@
   var DOS_TIME = 0x0000;
   var DOS_DATE = 0x0021;
 
-  /* External file attributes for every central-directory entry: the
-     DOS Archive bit. The radio's firmware update screen skips files
-     in the card's FTDX10 folder that do not have it (it shows
-     "(No such file)"), and extraction programs copy this attribute to
-     the extracted file. The "version made by" above is 20, so its
-     host byte is 0 (FAT) and the low byte holds DOS attributes:
-     0x20 = Archive. */
-  var DOS_EXT_ATTRS = 0x00000020;
-
   function makeZip(entries) {
     var chunks = [];
     var central = [];
@@ -108,12 +101,19 @@
     var cdStart = offset;
     for (i = 0; i < central.length; i++) {
       var e = central[i];
+      /* External attributes: 0x20 = the FAT Archive bit, set on every
+       * entry ("version made by" stays MS-DOS, the high byte of the
+       * first u16(20)). The radio's DISPLAY firmware update-file search
+       * (attribute read at 0x2010D560, test at 0x20146934) skips every
+       * card file without that attribute, so files extracted from a ZIP
+       * that stores 0 here show up as "(No such file)" on the radio -
+       * confirmed on a real card, December 26, 2026. */
       var ch = new Uint8Array([].concat(
         u32(0x02014b50), u16(20), u16(20), u16(0), u16(0),
         u16(DOS_TIME), u16(DOS_DATE),
         u32(e.crc), u32(e.size), u32(e.size),
         u16(e.name.length), u16(0), u16(0),
-        u16(0), u16(0), u32(DOS_EXT_ATTRS), u32(e.offset)));
+        u16(0), u16(0), u32(0x20), u32(e.offset)));
       push(ch);
       push(e.name);
       offset += ch.length + e.name.length;

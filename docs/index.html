@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>FTDX10 Spectral DNR - browser patcher</title>
-<link rel="stylesheet" href="app.css?v=2.5">
+<link rel="stylesheet" href="app.css?v=3.3">
 </head>
 <body>
 <main>
@@ -15,7 +15,8 @@
 
 <p>This page rebuilds the modified <abbr title="FTDX10 firmware file format">.SFL</abbr>
 files of the <a href="https://github.com/Fett2/ftdx10-spectral-dnr">FTDX10
-Spectral DNR</a> project (a second, selectable SSB noise-reduction filter)
+Spectral DNR</a> project (a second, selectable SSB noise-reduction filter;
+version 3 also carries SQ9PD&rsquo;s Mod V4 changes)
 <strong>in your own browser</strong>, from your copy of Yaesu&rsquo;s
 <span class="mono">FTDX10_Firmware_update_202402.zip</span>. Every rebuilt
 file is checked against its release SHA-256 here, before any download is
@@ -23,11 +24,19 @@ offered.</p>
 
 <div class="warning" role="note">
   <strong>This is unofficial firmware.</strong> It is not made, approved or
-  supported by Yaesu. It has been tested on <strong>one radio</strong>,
-  starting from <strong>one Yaesu firmware release</strong>:
-  <span class="mono">FTDX10_Firmware_update_202402.zip</span> (February 29,
-  2024). A failed update could leave the radio not working. Use it at your
-  own risk. There is no warranty of any kind.
+  supported by Yaesu.
+  <span data-versions="1,2">It has been tested on
+  <strong>one radio</strong>, starting from <strong>one Yaesu firmware
+  release</strong>: <span class="mono">FTDX10_Firmware_update_202402.zip</span>
+  (February 29, 2024).</span>
+  <span data-versions="3">Version 3 <strong>has been loaded and has
+  started on one radio</strong>. Full testing isn&rsquo;t finished.
+  Versions 1 and 2 have been tested on one radio. Loading it on a radio
+  that already runs SQ9PD&rsquo;s own Mod V4 has not been tested. SOFT
+  VERSION can&rsquo;t show that case, because Mod V4&rsquo;s MAIN also
+  reads V01-15.</span>
+  A failed update could leave the radio not working.
+  Use it at your own risk. There is no warranty of any kind.
 </div>
 
 <p>Your files are <strong>never uploaded anywhere</strong>: this page cannot
@@ -38,6 +47,13 @@ send it to.</p>
 
 <fieldset>
   <legend>Firmware version</legend>
+  <p><label><input type="radio" name="version" value="3">
+    <strong>Version 3</strong> &mdash; MAIN V01-64 + DISPLAY V01-06 + DSP
+    V01-52 &mdash; everything in version 2, combined with
+    <strong><a href="https://sq9pd.pl/ftdx10" target="_blank"
+    rel="noopener">SQ9PD&rsquo;s Mod V4</a></strong>: SWR SCAN, extra
+    menu pages and a rearranged FUNC screen. <strong>Loaded and started
+    on one radio; full testing isn&rsquo;t finished.</strong></label></p>
   <p><label><input type="radio" name="version" value="2" checked>
     <strong>Version 2</strong> &mdash; MAIN V01-54 + DSP V01-52, adds DNR
     TYPE and the DNR LEVEL function-knob control.</label></p>
@@ -46,15 +62,45 @@ send it to.</p>
     TYPE only (no DNR LEVEL button; the level is set by holding the DNR
     button, as before).</label></p>
 </fieldset>
+<div data-versions="3" hidden>
+  <h3>Credit to SQ9PD</h3>
+  <p>Most of what version 3 adds to Yaesu&rsquo;s firmware is
+  <strong>SQ9PD&rsquo;s work</strong>, from <a
+  href="https://sq9pd.pl/ftdx10" target="_blank" rel="noopener">Mod V4
+  for the FTDX10</a>, and is included with SQ9PD&rsquo;s approval. This
+  project&rsquo;s own parts are only the spectral filter, DNR TYPE, DNR
+  LEVEL, and the work of joining the two. Every other change to
+  Yaesu&rsquo;s MAIN and DISPLAY is SQ9PD&rsquo;s: the 1:1 waterfall,
+  SWR SCAN, Ghost Meter, editable button row, auto level, progressive
+  tuning, manual tuner, transmit filter option, extra menu items, and
+  saving those settings with MENU SAVE. SQ9PD&rsquo;s site has more
+  about them.</p>
+  <p>Version 3 is put together by this project. If something goes wrong
+  with it, report it <a
+  href="https://github.com/Fett2/ftdx10-spectral-dnr/issues"
+  target="_blank" rel="noopener">here</a>, not to SQ9PD.</p>
+</div>
 <p id="v1note" hidden>Already running version 1? The DSP file is the same,
 so you only need to load the MAIN file from the version 2 ZIP.</p>
+<p id="v3note" data-versions="3" hidden>Already running version 1 or 2?
+The DSP file (V01-52) is the same one you already run &mdash; you can skip
+it and load only MAIN and DISPLAY from the version 3 ZIP.</p>
 
 <h2>2. Add Yaesu&rsquo;s files</h2>
 
 <p>Unzip <span class="mono">FTDX10_Firmware_update_202402.zip</span> from
 the FTDX10 page on Yaesu&rsquo;s website (their files are not included
 here), then drop or select the files below, together or one at a time.
-The page recognises them by SHA-256, never by file name.</p>
+The page recognises them by SHA-256, never by file name.<span
+data-versions="3"> SQ9PD&rsquo;s own modified files are recognised and
+refused &mdash; this patcher always starts from Yaesu&rsquo;s originals
+and adds SQ9PD&rsquo;s changes to them.</span></p>
+
+<p data-versions="3">Version 3 needs <strong>all three</strong> files:
+MAIN, DISPLAY and DSP.</p>
+<p data-versions="2">Version 2 needs MAIN and DSP; DISPLAY is optional
+(it makes the DNR LEVEL button visible).</p>
+<p data-versions="1">Version 1 needs MAIN and DSP only.</p>
 
 <p>
   <input type="file" id="fileInput" multiple accept=".sfl,.SFL" class="filereset">
@@ -77,6 +123,18 @@ The page recognises them by SHA-256, never by file name.</p>
   from. <strong>There is no tested way back from that without opening the
   radio.</strong> An interrupted update of Yaesu&rsquo;s own DISPLAY file
   carries the same risk.
+</div>
+
+<div id="displayWarningV3" class="warning" role="note" data-versions="3"
+     hidden>
+  <strong>Version 3 needs its DISPLAY file &mdash; you can&rsquo;t skip
+  it.</strong> This DISPLAY file changes far more than version 2&rsquo;s:
+  besides our DNR LEVEL button and table entries it carries SQ9PD&rsquo;s
+  larger screen changes, which include program code. DISPLAY draws the
+  screen and also loads all the other firmware, so if its update fails
+  there may be no screen left to recover from. <strong>There is no tested
+  way back from that without opening the radio.</strong> If you don&rsquo;t
+  want that risk, choose version 2 and leave the DISPLAY file out.
 </div>
 
 <h2>3. Patch and check</h2>
@@ -104,32 +162,63 @@ The page recognises them by SHA-256, never by file name.</p>
 
 <h2>Before you load anything</h2>
 <ol>
-  <li>Check <strong>SOFT VERSION</strong> ([FUNC] &gt; [EXTENSION SETTING]
-      &gt; [SOFT VERSION]) shows MAIN V01-15, DISPLAY V01-06, DSP V01-20,
-      SDR V01-00, AF V01-00 &mdash; or this project&rsquo;s version 1
-      (MAIN V01-53, DSP V01-52) if you are upgrading to version 2. If any
-      differ, stop: these files are only tested against the release above.</li>
+  <li data-versions="1">Check <strong>SOFT VERSION</strong> ([FUNC] &gt;
+      [EXTENSION SETTING] &gt; [SOFT VERSION]) shows MAIN V01-15, DISPLAY
+      V01-06, DSP V01-20, SDR V01-00, AF V01-00. If any differ, stop:
+      these files are only tested against the release above.</li>
+  <li data-versions="2">Check <strong>SOFT VERSION</strong> ([FUNC] &gt;
+      [EXTENSION SETTING] &gt; [SOFT VERSION]) shows MAIN V01-15, DISPLAY
+      V01-06, DSP V01-20, SDR V01-00, AF V01-00 &mdash; or this
+      project&rsquo;s version 1 (MAIN V01-53, DSP V01-52) if you are
+      upgrading to version 2. If any differ, stop: these files are only
+      tested against the release above.</li>
+  <li data-versions="3">Check <strong>SOFT VERSION</strong> ([FUNC] &gt;
+      [EXTENSION SETTING] &gt; [SOFT VERSION]) shows one of the accepted
+      starting points: Yaesu&rsquo;s MAIN V01-15 / DISPLAY V01-06 / DSP
+      V01-20 (SDR V01-00, AF V01-00), this project&rsquo;s version 1 (MAIN
+      V01-53, DSP V01-52) or version 2 (MAIN V01-54, DSP V01-52). If
+      anything differs, stop.</li>
   <li>Keep Yaesu&rsquo;s original <span class="mono">FTDX10_Firmware_update_202402.zip</span>
       &mdash; it is your way back.</li>
-  <li>Follow the full update steps in the
+  <li data-versions="1,2">Follow the full update steps in the
       <a href="https://github.com/Fett2/ftdx10-spectral-dnr">repository
       README</a>, including the SD-card preparation and the
       MENU SAVE backup.</li>
-  <li>Load <strong>one file at a time</strong>: MAIN first, then DSP, then
-      DISPLAY if the ZIP contains it. The ZIP keeps each file in its own
-      folder because the modified DISPLAY file has the same name as
-      Yaesu&rsquo;s. Don&rsquo;t rename anything &mdash; the radio finds
-      updates by exact file name.</li>
-  <li>If the radio shows <strong>(No such file)</strong> for a file you
-      copied, check its name and that it is directly inside the card&rsquo;s
-      <span class="mono">FTDX10</span> folder. If both are right, the file
-      may be missing the Archive attribute, which the radio needs. ZIPs
-      downloaded from this page up to December 26, 2026 may not have set it. In Windows,
-      open Command Prompt and run
-      <span class="mono">attrib +A "X:\FTDX10\*.SFL"</span>, with your
-      card&rsquo;s drive letter instead of <span class="mono">X</span>.
-      The files themselves are fine, and you don&rsquo;t need to make
-      them again.</li>
+  <li data-versions="1,2">Load <strong>one file at a time</strong>: MAIN
+      first, then DSP, then DISPLAY if the ZIP contains it. The ZIP keeps
+      each file in its own folder because the modified DISPLAY file has
+      the same name as Yaesu&rsquo;s. Don&rsquo;t rename anything &mdash;
+      the radio finds updates by exact file name.</li>
+  <li data-versions="3">Do MENU SAVE and MEM LIST SAVE on the firmware you
+      have now and copy that card to your PC; keep the copy for going
+      back. Steady 13.8&nbsp;V supply, unplug CAT/USB, turn DNR off.</li>
+  <li data-versions="3">Copy MAIN and DISPLAY to the card &mdash; and
+      the DSP file too, unless you already run DSP V01-52 (version 1 or
+      2) &mdash; then load them in <strong>one update</strong>:
+      <strong>tick every file you copied</strong> in the update list
+      ([FUNC] &gt; [EXTENSION SETTING] &gt; [SD CARD] &gt; FIRMWARE
+      UPDATE: DONE). MAIN and DISPLAY must be loaded together: with only
+      one of them loaded, SWR SCAN or DNR LEVEL has no label, and
+      DISPLAY may not be ticked by itself, because its version number
+      doesn&rsquo;t change. Don&rsquo;t rename anything &mdash; the
+      radio finds updates by exact file name.</li>
+  <li>If the radio says <strong>(No such file)</strong> for a file that
+      is on the card, the files may have lost their <em>Archive</em>
+      mark, and the radio&rsquo;s file search skips files without it.
+      ZIPs downloaded from this page up to December 26, 2026 may not
+      have set it. In Windows PowerShell, with your card&rsquo;s drive
+      letter: <code>attrib +A "Y:\FTDX10\*.SFL"</code> &mdash; then the
+      radio lists them again.</li>
+  <li data-versions="3">After loading, SOFT VERSION must read MAIN
+      V01-64, DISPLAY V01-06, DSP V01-52, and the FUNC screen&rsquo;s
+      fourth row must read DNF, SWR SCAN, MESSAGE, RECORD, PLAY, DECODE,
+      DNR LEVEL.</li>
+  <li data-versions="3">Going back: Yaesu&rsquo;s original files, or
+      version 2&rsquo;s MAIN together with Yaesu&rsquo;s or version
+      2&rsquo;s DISPLAY file. Choose another knob function (such as PEAK)
+      before going back to Yaesu&rsquo;s MAIN &mdash; it does not know DNR
+      LEVEL. MENU SAVE cards include DNR TYPE; a card saved on other
+      firmware normally sets it back to YAESU.</li>
 </ol>
 
 <h2>How this works</h2>
@@ -137,31 +226,48 @@ The page recognises them by SHA-256, never by file name.</p>
 payload of each file. Every copy reads from <em>your own file</em>; what
 is <em>stored</em> in the patch data is this project&rsquo;s changes: the
 compiled filter code (which includes parts of TI&rsquo;s runtime library,
-rts6740.lib), the dispatcher, and the menu and picture edits. What the
-patcher guarantees about those stored bytes: no stored run has 8 or more
-consecutive bytes in common with the matching Yaesu file, except a run of
-one repeated byte value, and the DNR LEVEL picture is carried entirely by
-copies from your file.</p>
+rts6740.lib), the dispatcher, and the menu and picture edits. For the
+version 3 files the stored bytes <em>also carry SQ9PD&rsquo;s Mod V4
+changes</em> &mdash; that is what makes the merged MAIN and DISPLAY. What
+the patcher guarantees about those stored bytes: no stored run has 8 or
+more consecutive bytes in common with the matching Yaesu file, except a
+run of one repeated byte value, and the DNR LEVEL picture is carried
+entirely by copies from your file.</p>
 
 <h2>Credits and licence</h2>
 <ul>
+  <li><strong>SQ9PD</strong> made <a
+      href="https://sq9pd.pl/ftdx10" target="_blank" rel="noopener">Mod
+      V4</a>, which version 3&rsquo;s MAIN and DISPLAY are built on.
+      That work is SQ9PD&rsquo;s, and it is included with SQ9PD&rsquo;s
+      approval; this project&rsquo;s own parts of version 3 are the
+      spectral filter, DNR TYPE, DNR LEVEL, and the work of joining the
+      two.</li>
   <li>The spectral filter is a port of the SpectralNR engine from
       <strong>AetherSDR</strong> (Copyright (C) 2024-2026 AetherSDR
       Contributors), which is derived from <strong>WDSP</strong>
       (Copyright (C) 2015, 2025 <strong>Warren Pratt, NR0V</strong>).
       Those sources are licensed under the GNU General Public License
       (AetherSDR: version 3 or later; WDSP: version 2 or later).</li>
-  <li>The filter sources, this page and the patch data are licensed under the <strong>GNU General Public License, version 3
+  <li>The filter sources, this page and this project&rsquo;s part of the
+      patch data are licensed under
+      the <strong>GNU General Public
+      License, version 3
       or later</strong> &mdash; the full text is in
       <a href="LICENSE.txt"><span class="mono">LICENSE.txt</span></a> and
       inside the ZIP. Source:
       <a href="https://github.com/Fett2/ftdx10-spectral-dnr/tree/main/spectral-filter-source">spectral-filter-source</a>.</li>
 </ul>
-<p>The licence covers our work only, not Yaesu&rsquo;s firmware. The
-original FTDX10 firmware is copyright <strong>Yaesu Musen Co.,
+<p>The licence covers our work and the filter only &mdash; not
+SQ9PD&rsquo;s changes, and not Yaesu&rsquo;s firmware. SQ9PD&rsquo;s
+changes remain SQ9PD&rsquo;s; they are included with SQ9PD&rsquo;s
+approval.
+The original FTDX10 firmware is
+copyright <strong>Yaesu Musen Co.,
 Ltd.</strong>; Yaesu&rsquo;s terms prohibit modifying or redistributing
-it. This page contains no Yaesu firmware file &mdash; it patches files you
-own, on your machine. Yaesu and FTDX10 are names belonging to their owner;
+it. This page contains no Yaesu firmware file and no complete SQ9PD
+file &mdash; it patches files you own, on
+your machine. Yaesu and FTDX10 are names belonging to their owner;
 this project is not affiliated with Yaesu. There is no warranty of any
 kind.</p>
 
@@ -174,11 +280,11 @@ storage.</p>
 This page only runs in your browser; with JavaScript disabled it cannot
 patch anything, and nothing you could do here would work.</p></noscript>
 
-<script src="sfl.js?v=2.5"></script>
-<script src="zip.js?v=2.5"></script>
-<script src="patches.js?v=2.5"></script>
-<script src="texts.js?v=2.5"></script>
-<script src="choice.js?v=2.5"></script>
-<script src="app.js?v=2.5"></script>
+<script src="sfl.js?v=3.3"></script>
+<script src="zip.js?v=3.3"></script>
+<script src="patches.js?v=3.3"></script>
+<script src="texts.js?v=3.3"></script>
+<script src="choice.js?v=3.3"></script>
+<script src="app.js?v=3.3"></script>
 </body>
 </html>

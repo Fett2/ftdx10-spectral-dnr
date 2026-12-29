@@ -238,6 +238,7 @@
    *   {kind: 'input', role, name}      a stock file we can patch
    *   {kind: 'release', name}          one of our finished files
    *   {kind: 'unchanged', name}        a Yaesu file this project doesn't change
+   *   {kind: 'sq9pd', name}            one of SQ9PD's modified files
    *   {kind: 'unknown'}                anything else */
   function classify(shaHex, data) {
     var i;
@@ -253,6 +254,12 @@
     for (i = 0; i < data.releases.length; i++) {
       if (data.releases[i].sha256 === shaHex) {
         return { kind: 'release', name: data.releases[i].name };
+      }
+    }
+    var mod = data.sq9pd || [];
+    for (i = 0; i < mod.length; i++) {
+      if (mod[i].sha256 === shaHex) {
+        return { kind: 'sq9pd', name: mod[i].name };
       }
     }
     return { kind: 'unknown' };

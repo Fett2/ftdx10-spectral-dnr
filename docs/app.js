@@ -10,7 +10,7 @@
  * single click. No network use of any kind; file names are only ever
  * inserted into the page with textContent.
  *
- * The only choice is version 1 or version 2. The version and whether
+ * The only choice is the version (1, 2 or 3). The version and whether
  * Yaesu's DISPLAY file was added are frozen into a choice snapshot
  * (choice.js) when Patch is pressed; the controls stay disabled while a
  * run is active, and a result from a superseded run is ignored, so a
@@ -18,7 +18,8 @@
  * clears the finished result and the status messages. Files are read
  * through one queue: while any file is still being read, Patch and
  * Remove stay disabled ("Reading files..."), so a run can never be
- * started from half-read input.
+ * started from half-read input. Version 3 needs all three Yaesu files;
+ * version 2 uses DISPLAY only if it was added; version 1 never uses it.
  */
 (function () {
   'use strict';
@@ -100,6 +101,10 @@
         state = loaded[role]
           ? ' - added, but version 1 does not use it (you can leave it in)'
           : ' - not used by version 1';
+      } else if (role === 'DISPLAY_V0106' && v === '3') {
+        state = loaded[role]
+          ? ' - ready (version 3 needs all three files)'
+          : ' - missing (version 3 needs all three files, DISPLAY too)';
       } else if (role === 'DISPLAY_V0106') {
         state = loaded[role]
           ? ' - ready (optional file, for the DNR LEVEL button)'
@@ -109,8 +114,8 @@
         state = loaded[role] ? ' - ready' : ' - missing';
       }
       li.appendChild(document.createTextNode(state));
-      li.className = loaded[role] ? 'ok' : (role === 'DISPLAY_V0106'
-                                            ? 'optional' : 'missing');
+      li.className = loaded[role] ? 'ok'
+        : (role === 'DISPLAY_V0106' && v !== '3' ? 'optional' : 'missing');
       if (loaded[role]) {
         var btn = document.createElement('button');
         btn.type = 'button';
@@ -146,6 +151,18 @@
     }
   }
 
+  /* Version-dependent text blocks: every element that carries a
+   * data-versions attribute ("1,2" or "3") is shown only when the chosen
+   * version is in its list. This keeps each version's loading steps and
+   * warnings apart, so nobody reads another version's instructions. */
+  function refreshVersionText(v) {
+    var blocks = document.querySelectorAll('[data-versions]');
+    for (var i = 0; i < blocks.length; i++) {
+      var list = blocks[i].getAttribute('data-versions').split(',');
+      blocks[i].hidden = list.indexOf(v) < 0;
+    }
+  }
+
   function refreshUI() {
     for (var i = 0; i < versionInputs.length; i++) {
       versionInputs[i].disabled = running;
@@ -155,6 +172,7 @@
       !liveChoice().roles.every(function (r) { return !!loaded[r]; });
     displayWarning.hidden = (selectedVersion() !== '2');
     v1note.hidden = (selectedVersion() !== '2');
+    refreshVersionText(selectedVersion());
     if (!dead && !running && readsActive > 0) {
       statusBox.textContent = 'Reading files...';
       statusBox.className = 'status';
@@ -186,6 +204,12 @@
         } else if (info.kind === 'release') {
           refuse(shown, 'this is one of our finished files, already ' +
                  'modified - add the original Yaesu file instead');
+        } else if (info.kind === 'sq9pd') {
+          refuse(shown, 'this is SQ9PD\u2019s own modified file (' +
+                 info.name + '), not one of Yaesu\u2019s originals - ' +
+                 'version 3 patches Yaesu\u2019s original files and adds ' +
+                 'SQ9PD\u2019s changes to them; add the original Yaesu ' +
+                 'file instead');
         } else if (info.kind === 'unchanged') {
           refuse(shown, 'a Yaesu FTDX10 file this project does not change ' +
                  '(' + info.name + ') - not needed here');
@@ -377,7 +401,13 @@
       var mb = (zip.length / (1024 * 1024)).toFixed(1);
       zipStatus.textContent = 'Download started: ' + choice.zipName +
         ' (' + mb + ' MB). Extract it and copy the .SFL files to the ' +
-        'FTDX10 folder on your card one at a time.';
+        'FTDX10 folder on your card' +
+        (choice.version === '3'
+          ? ' - load everything in ONE update: MAIN, DISPLAY and the DSP ' +
+            'file (leave the DSP file out if you already run DSP ' +
+            'V01-52), and tick every file. If the radio says (No such ' +
+            'file), see the loading part of README.txt.'
+          : ' one at a time.');
       zipStatus.className = 'status ok';
     } catch (e) {
       zipStatus.textContent = 'Error building the ZIP: ' + e.message;
